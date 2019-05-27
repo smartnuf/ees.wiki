@@ -1,4 +1,4 @@
-TO start, I read the [pforth Wiki pages](https://github.com/philburk/pforth/wiki), and cloned the repository. I had a look over the tree, and found the VS2017 solution for the Win32 platform -- I built that, and got an executable of some 113k bytes (optimised for size).
+To start, I read the [pforth Wiki pages](https://github.com/philburk/pforth/wiki), and cloned the repository. I had a look over the tree, and found the VS2017 solution for the Win32 platform -- I built that, and got an executable of some 113k bytes (optimised for size).
 
 Figuring this wouldn't be a fair comparison, I created an embedded uVision (ARM-MDK) project targeting a cortex-M3 processor (an STM32F437xx), with a minimal HAL supporting H/W initialisation and a USART peripheral, I got a baseline code size of
 * ```Program Size: Code=3644 RO-data=484 RW-data=16 ZI-data=8256 ```.
