@@ -3,6 +3,7 @@ I read the [pforth Wiki pages](https://github.com/philburk/pforth/wiki), and clo
 
 Figuring this wouldn't be a fair comparison, I created an embedded uVision (ARM-MDK) project targeting a cortex-M3 processor (an STM32F437xx), with a minimal HAL supporting H/W initialisation and a USART peripheral, I got a baseline code size of
 * ```Program Size: Code=3644 RO-data=484 RW-data=16 ZI-data=8256 ```.
+
 Adding the sources in the `csrc/` directory, excluding `pf_main.c`, adding `csrc/stdio/pf_io_stdio.c`, copying `pfdicdat_arm.h` to `pfdicdat.h`, and adding the following snip to my main,
 ```
     char IfInit = 0;
