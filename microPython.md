@@ -33,12 +33,9 @@ Even without a REPL the, size of the text segment of the bare-arm port is 66K by
 
 # Building the `minimal`port
 
-This port does have an REPL, in main we see:
-{{{
-}}}
+This port does have an REPL, by default calling `pyexec_friendly_repl()` in `main.c`.
 
 Following a similar procedure (fixing up the Makefile to say `CROSS_COMPILE = arm-eabi-`) and issuing `make` in the `ports/minimal` sub-directory I got a 70K text segment in my binary.
-The `minimal` port (which does call the REPL, and also targets an STM32 device) built to 70K or so.
 
 # Building the `stm32` port
 
