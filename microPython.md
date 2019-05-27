@@ -40,7 +40,7 @@ Following a similar procedure (fixing up the Makefile to say `CROSS_COMPILE = ar
 # Building the `stm32` port
 
 This build, choked for me -- but I could see some size info (317K):
-{{{
+```
 LINK mpy-cross
    text    data     bss     dec     hex filename
  317729    2800    1248  321777   4e8f1 mpy-cross
@@ -50,6 +50,6 @@ Traceback (most recent call last):
   File "modules/dht.py", line 1
 SyntaxError: invalid syntax
 make: *** [../../py/mkrules.mk:118: build-PYBV10/frozen_mpy/dht.mpy] Error 1
-}}}
+```
 
 I haven't looked into what that is all about.
