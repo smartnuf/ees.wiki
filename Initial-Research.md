@@ -3,4 +3,4 @@ I began by searching the web for components and systems that might be useful for
 
 embLua, mention up-front a footprint of 90K byte ROM, and 12K RAM for a Rensis target, and I wondered how microPython might compare...
 
-I took a look at microPython [here](microPython). I found that with no REPL, the `bare-arm` port built to 66K or so for an STM32F4 target, the `minimal` port (which does call the REPL, and also targets an STM32 device) built to 70K or so, the `stm32` port builds to xxK.
+I took a look at microPython [here](microPython). I found that with no REPL, the `bare-arm` port built to 66K or so for an STM32F4 target, the `minimal` port (which does call the REPL, and also targets an STM32 device) built to 70K or so, it looks like the `stm32` port builds to some thing like 318K -- though my build did not complete properly.
