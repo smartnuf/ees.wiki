@@ -30,3 +30,29 @@ I couldn't find any doc to explain the port -- nor any doc to explain design of 
 Looking at [main](https://github.com/micropython/micropython/blob/1470184bddcdb7f325a42a25ad76b8cd3714606f/ports/bare-arm/main.c), there appears to be no REPL or file system, or [serial I/O](https://github.com/micropython/micropython/blob/1470184bddcdb7f325a42a25ad76b8cd3714606f/ports/bare-arm/main.c#L93); there is a local definition of a [do_str()](https://github.com/micropython/micropython/blob/1470184bddcdb7f325a42a25ad76b8cd3714606f/ports/bare-arm/main.c#L10) function, and that is called in main to execute some Python strings.
 
 Even without a REPL the, size of the text segment of the bare-arm port is 66K bytes.
+
+# Building the `minimal`port
+
+This port does have an REPL, in main we see:
+{{{
+}}}
+
+Following a similar procedure (fixing up the Makefile to say `CROSS_COMPILE = arm-eabi-`) and issuing `make` in the `ports/minimal` sub-directory I got a 70K text segment in my binary.
+The `minimal` port (which does call the REPL, and also targets an STM32 device) built to 70K or so.
+
+# Building the `stm32` port
+
+This build, choked for me -- but I could see some size info (317K):
+{{{
+LINK mpy-cross
+   text    data     bss     dec     hex filename
+ 317729    2800    1248  321777   4e8f1 mpy-cross
+make[1]: Leaving directory '/cygdrive/c/Users/smart/Documents/WORK/es/ees/micropython/mpy-cross'
+MPY modules/dht.py
+Traceback (most recent call last):
+  File "modules/dht.py", line 1
+SyntaxError: invalid syntax
+make: *** [../../py/mkrules.mk:118: build-PYBV10/frozen_mpy/dht.mpy] Error 1
+}}}
+
+I haven't looked into what that is all about.
