@@ -52,4 +52,6 @@ SyntaxError: invalid syntax
 make: *** [../../py/mkrules.mk:118: build-PYBV10/frozen_mpy/dht.mpy] Error 1
 ```
 
-I haven't looked into what that is all about.
+It seems this is an [issue](https://github.com/micropython/micropython/issues/3116#issuecomment-306950477) with cloning the repository without symlinks (I used TortoseGit from an Explorer shell):
+
+> Just want to add, if you enable symlinks -c core.symlinks=true while cloning the repo I'm able to successfully compile.
