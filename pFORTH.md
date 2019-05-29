@@ -17,6 +17,6 @@ and building with `-DPF_NO_FILEIO`, I got
 It seems the dictionary defined in `pfdicdat_arm.h`, which I copied to `pfdicdat.h` (because building with `-DPF_NO_FILEIO` requires such a header), as when I defined these as empty (well near enough `{ 0 }`) (which would break everything, if it were run), I got 
 * ```Program Size: Code=24766 RO-data=766 RW-data=124 ZI-data=6652```
 
-This dictionary data is likely needed (pfBuildDictionary() would normally be called to build it if no base dictionary were available) -- so our minimal size is nowhere near the 4K or so that I've seen mentioned for a FORTH REPL, it's more like 70K, and what is more much of this needs to be RAM available on the HEAP (the dictionary is copied to malloc'd memory).
+This dictionary data is likely needed (pfBuildDictionary() would normally be called to build it if no base dictionary were available) -- so our minimal size is nowhere near the 4K or so that I've seen mentioned for a FORTH REPL, it's more like 70K, and what is more much of this needs to be in RAM available on the HEAP (the dictionary is copied to malloc'd memory).
 
 This is disappointing -- as it's origin mentions embedded systems.
