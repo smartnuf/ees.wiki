@@ -55,3 +55,11 @@ make: *** [../../py/mkrules.mk:118: build-PYBV10/frozen_mpy/dht.mpy] Error 1
 It seems this is an [issue](https://github.com/micropython/micropython/issues/3116#issuecomment-306950477) with cloning the repository without symlinks (I had used TortoseGit from an Explorer shell):
 
 > Just want to add, if you enable symlinks -c core.symlinks=true while cloning the repo I'm able to successfully compile.
+
+Using cygwin git to clone the repository, and also installing an arm-none-eabi- tool chain from [launchpad](https://launchpad.net/gcc-arm-embedded/+download) to /usr/local on my cygwin installation, the stm32 port builds OK
+
+```
+LINK build-PYBV10/firmware.elf
+   text    data     bss     dec     hex filename
+ 334488      32   27876  362396   5879c build-PYBV10/firmware.elf
+```
