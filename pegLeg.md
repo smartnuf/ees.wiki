@@ -27,7 +27,10 @@ which defines non-terminal `A` to recognise the parsing expression `e`. PEG oper
 | `e1 / e2`    | binary       | 1              | Prioritised Choice |
 
 Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG syntax. Two important differences, however, are
-1. REs are not always greedy, while `e*`, `e+` and `e?` match as much as can be matched, and never backtrack (which is to say they are gready). So that, f.e., while as the string "aa" will match the RE `"a*a"`, it won't match the PEG `'a' * 'a'`, as the `'a'*` will match all the 'a's first, leaving none remaining to match the trailing 'a'.
+1. REs are not always greedy, while PEGs are. The PEG operators `e*`, `e+` and `e?` match as much as can be matched, and never backtrack (which is to say they are greedy). So that, f.e., while as the string "aa" will match the RE `"a*a"`, it won't match the PEG `'a' * 'a'`, as the `'a'*` will match all the 'a's first, leaving none remaining to match the trailing 'a'.
+1. The choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
+
+The predicates ...
 
 Given expressions `e1` and `e2`, PEG rules defining a non-terminal, `A`, look like this:
 
