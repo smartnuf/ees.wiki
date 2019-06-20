@@ -3,7 +3,7 @@ I thought it might be interesting to look at generating some simple interpreter 
 I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to [the original paper](http://bford.info/pub/lang/peg.pdf) by Brian Ford as Wikipedia raised more questions.
 
 # PEG
-It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar).
+It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar). Any PEG can be directly converted to a recursive descent parser. 
 
 PEG is stylistically similar to a combination of Regular Expressions (REs) and Context-Free Grammars (CFGs). PEG differs from RE in that it is always greedy and doesn't backtrack. It differs from CFGs in that the choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
 
@@ -37,14 +37,17 @@ Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG 
 * `A <- e1 ! e2` : means e1 so long as it is not followed by e2.  # Note the text of `! e2` is not consumed.
 * `A <- e1 ! e2` : means e1 so long as it is followed by e2.      # Note the text of `& e2` is not consumed.
 
-Any PEG can be directly converted to a recursive descent parser. 
-
 ## Limitations
 
-Brian Ford says "Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
+From [Brian Ford](http://bford.info/pub/lang/peg.pdf)
+
+>Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
 direct left recursion as in this example, but also to indirect or mutual left recursion involving several nonterminals. Since both left and right recursion in a CFG merely represent repetition, however, and repetition is easier to express in a PEG using repetition operators, this limitation is not a serious problem in practice."
 
-Brian Ford says "Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates [20]. Although the Java language can be described as a single unified PEG [7], C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers".
+From [Brian Ford](http://bford.info/pub/lang/peg.pdf)
+>Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates. Although the Java language can be described as a single unified PEG [7], C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers.
+
+## Semantic Predicates
 
 # peg/leg Examples
 
