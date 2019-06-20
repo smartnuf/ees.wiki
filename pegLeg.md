@@ -1,6 +1,53 @@
-I thought it might be interesting to look at generating some simple interpreter for a tiny language with a parser generator. For an embedded system. [peg/leg](http://piumarta.com/software/peg/) looked like a reasonable choice as it generates a C language recursive decent parser using an extended [parsing expression grammar (PEG) syntax](https://en.wikipedia.org/wiki/Parsing_expression_grammar) with a lex/yacc feel.
+I thought it might be interesting to look at generating some simple interpreter for a tiny language with a parser generator. For an embedded system. [peg/leg](http://piumarta.com/software/peg/) looked like a reasonable choice as it generates a C language recursive decent parser using an extended [parsing expression grammar (PEG)](https://en.wikipedia.org/wiki/Parsing_expression_grammar) with a lex/yacc feel.
 
-I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll start by examining some of these. Examining  examples/Makefile, we see examples are 
+I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to [the original paper](http://bford.info/pub/lang/peg.pdf) by Brian Ford as Wikipedia raised more questions.
+
+# PEG
+It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar).
+
+PEG is stylistically similar to a combination of Regular Expressions (REs) and Context-Free Grammars (CFGs). PEG differs from RE in that it is always greedy and doesn't backtrack. It differs from CFGs in that the choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
+
+PEG rules take the form
+`A <- e`,
+which defines non-terminal `A` to recognise the parsing expression `e`. PEG operators used to construct expressions are given by Brian Ford as
+
+| __Operator__ | __Type__     | __Precedence__ | __Description__    |
+|--------------|--------------|----------------|--------------------|
+| `’ ’`        | primary      | 5              | Literal string     |
+| `" "`        | primary      | 5              | Literal string     |
+| `[ ]`        | primary      | 5              | Character class    |
+| `.`          | primary      | 5              | Any character      |
+| `(e)`        | primary      | 5              | Grouping           |
+| `e?`         | unary suffix | 4              | Optional           |
+| `e*`         | unary suffix | 4              | Zero-or-more       |
+| `e+`         | unary suffix | 4              | One-or-more        |
+| `&e`         | unary prefix | 3              | And-predicate      |
+| `!e`         | unary prefix | 3              | Not-predicate      |
+| `e1 e2`      | binary       | 2              | Sequence           |
+| `e1 / e2`    | binary       | 1              | Prioritised Choice |
+
+Given expressions `e1` and `e2`, PEG rules defining a non-terminal, `A`, look like this:
+
+* `A <- e1 e2`   ; meaning e1 followed by e2.
+* `A <- e1 / e2` ; meaning e1 or if not e1 then e2.
+* `A <- e1*`     ; meaning zero or more e1s in a row.
+* `A <- e1+`     ; meaning one or more e1s in a row.
+* `A <- e1?      ; meaning none or one e1.
+* `A <- e1 & e2` ; meaning e1 so long as it is followed by e2, but not consuming e2.
+* `A <- & e1 e2` : meaning e2 so long as it is preceded by e1.
+* `A <- e1 ! e2` ; meaning e1, so long as it is not followed by e2, and not consuming e2.
+* `A <- ! e1 e2` ; meaning e2, so long as it is not preceded by e1.
+* `A <- 'abc'`   ; meaning the literal string 'a' followed by 'b' followed by 'c'. 
+* `A <- [ac]`    ; meaning a character with that is either 'a' and 'c'.
+* `A <- [a-c]`   ; meaning any character with values between and including those of 'a' and 'c'.
+* `A <- [a-cz]`  ; meaning either any character with values between and including those of 'a' and 'c' or 'z'.
+* `A <- ( a / b ) c`; meaning ( a or if not a then b ) all followed by c.
+
+Any PEG can be directly converted to a recursive descent parser.
+
+# peg/leg Examples
+
+Examining examples/Makefile, we see examples are 
 1. test
 1. rule
 1. accept
@@ -12,27 +59,3 @@ I downloaded the source from http://piumarta.com/software/peg/, and poked around
 1. localpeg
 1. localleg
 1. erract
-
-We'll examine these one-by-one below; but first, we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to [the original paper](http://bford.info/pub/lang/peg.pdf) as Wikipedia raised more questions.
-
-# PEG
-PEG is stylistically similar to a combination of Regular Expressions (REs) and Context-Free Grammars (CFGs). PEG differs from RE in that it is always greedy and doesn't backtrack. It differs from CFGs in that the choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
-
-Given expressions `e1` and `e2`, PEG rules defining a new expression, `e`, look like this:
-
-* `e <- e1 e2`   ; meaning e1 followed by e2.
-* `e <- e1 / e2` ; meaning e1 or if not e1 then e2.
-* `e <- e1*`     ; meaning zero or more e1s in a row.
-* `e <- e1+`     ; meaning one or more e1s in a row.
-* `e <- e1?      ; meaning none or one e1.
-* `e <- e1 & e2` ; meaning e1 so long as it is followed by e2, but not consuming e2.
-* `e <- & e1 e2` : meaning e2 so long as it is preceded by e1.
-* `e <- e1 ! e2` ; meaning e1, so long as it is not followed by e2, and not consuming e2.
-* `e <- ! e1 e2` ; meaning e2, so long as it is not preceded by e1.
-* `e <- 'abc'`   ; meaning the literal string 'a' followed by 'b' followed by 'c'. 
-* `e <- [ac]`    ; meaning a character with that is either 'a' and 'c'.
-* `e <- [a-c]`   ; meaning any character with values between and including those of 'a' and 'c'.
-* `e <- [a-cz]`  ; meaning either any character with values between and including those of 'a' and 'c' or 'z'.
-* `e <- ( a / b ) c`; meaning ( a or if not a then b ) all followed by c.
-
-Any PEG can be directly converted to a recursive descent parser.
