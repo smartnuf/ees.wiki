@@ -7,7 +7,7 @@ It is not a "generating" grammar (in which rules define ways to generate strings
 
 PEG is stylistically similar to a combination of Regular Expressions (REs) and Context-Free Grammars (CFGs). PEG differs from RE in that it is always greedy and doesn't backtrack. It differs from CFGs in that the choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
 
-PEG rules take the form
+## PEG rules take the form
 `A <- e`,
 which defines non-terminal `A` to recognise the parsing expression `e`. PEG operators used to construct expressions are given by Brian Ford as
 
@@ -30,26 +30,21 @@ Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG 
 1. REs are not always greedy, while PEGs are. The PEG operators `e*`, `e+` and `e?` match as much as can be matched, and never backtrack (which is to say they are greedy). So that, f.e., while as the string "aa" will match the RE `"a*a"`, it won't match the PEG `'a' * 'a'`, as the `'a'*` will match all the 'a's first, leaving none remaining to match the trailing 'a'.
 1. The choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
 
-The predicates ...
+## The predicates merit some more explanation, 
 
-Given expressions `e1` and `e2`, PEG rules defining a non-terminal, `A`, look like this:
+* `A <- ! e1 e2` : means e2 so long as it does not start with e1. # Note the text of `! e1` is part of e2.
+* `A <- & e1 e2` : means e2 so long as it starts with e1.         # Note the text of `& e1` is part of e2.
+* `A <- e1 ! e2` : means e1 so long as it is not followed by e2.  # Note the text of `! e2` is not consumed.
+* `A <- e1 ! e2` : means e1 so long as it is followed by e2.      # Note the text of `& e2` is not consumed.
 
-* `A <- e1 e2`   ; meaning e1 followed by e2.
-* `A <- e1 / e2` ; meaning e1 or if not e1 then e2.
-* `A <- e1*`     ; meaning zero or more e1s in a row.
-* `A <- e1+`     ; meaning one or more e1s in a row.
-* `A <- e1?      ; meaning none or one e1.
-* `A <- e1 & e2` ; meaning e1 so long as it is followed by e2, but not consuming e2.
-* `A <- & e1 e2` : meaning e2 so long as it is preceded by e1.
-* `A <- e1 ! e2` ; meaning e1, so long as it is not followed by e2, and not consuming e2.
-* `A <- ! e1 e2` ; meaning e2, so long as it is not preceded by e1.
-* `A <- 'abc'`   ; meaning the literal string 'a' followed by 'b' followed by 'c'. 
-* `A <- [ac]`    ; meaning a character with that is either 'a' and 'c'.
-* `A <- [a-c]`   ; meaning any character with values between and including those of 'a' and 'c'.
-* `A <- [a-cz]`  ; meaning either any character with values between and including those of 'a' and 'c' or 'z'.
-* `A <- ( a / b ) c`; meaning ( a or if not a then b ) all followed by c.
+Any PEG can be directly converted to a recursive descent parser. 
 
-Any PEG can be directly converted to a recursive descent parser.
+## Limitations
+
+Brian Ford says "Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
+direct left recursion as in this example, but also to indirect or mutual left recursion involving several nonterminals. Since both left and right recursion in a CFG merely represent repetition, however, and repetition is easier to express in a PEG using repetition operators, this limitation is not a serious problem in practice."
+
+Brian Ford says "Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates [20]. Although the Java language can be described as a single unified PEG [7], C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers".
 
 # peg/leg Examples
 
