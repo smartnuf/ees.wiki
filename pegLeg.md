@@ -21,7 +21,7 @@ PEG is stylistically similar to a combination of Regular Expressions (REs) and C
 Given expressions `e1` and `e2`, PEG rules defining a new expression, `e`, look like this:
 
 * `e <- e1 e2`   ; meaning e1 followed by e2.
-* `e <- e1 / e2` ; meaning e1 and if not then e2.
+* `e <- e1 / e2` ; meaning e1 or if not e1 then e2.
 * `e <- e1*`     ; meaning zero or more e1s in a row.
 * `e <- e1+`     ; meaning one or more e1s in a row.
 * `e <- e1?      ; meaning none or one e1.
@@ -30,9 +30,9 @@ Given expressions `e1` and `e2`, PEG rules defining a new expression, `e`, look 
 * `e <- e1 ! e2` ; meaning e1, so long as it is not followed by e2, and not consuming e2.
 * `e <- ! e1 e2` ; meaning e2, so long as it is not preceded by e1.
 * `e <- 'abc'`   ; meaning the literal string 'a' followed by 'b' followed by 'c'. 
-* `e <- [ac]     ; meaning a character with that is either 'a' and 'c'.
-* `e <- [a-c]    ; meaning any character with values between and including those of 'a' and 'c'.
-* `e <- [a-cz]`  ; meaning either any character with values between and including those of 'a' and 'c' or c.
-* `e <- ( a / b ) c`; meaning ( a and if not b ) all followed by c.
+* `e <- [ac]`    ; meaning a character with that is either 'a' and 'c'.
+* `e <- [a-c]`   ; meaning any character with values between and including those of 'a' and 'c'.
+* `e <- [a-cz]`  ; meaning either any character with values between and including those of 'a' and 'c' or 'z'.
+* `e <- ( a / b ) c`; meaning ( a or if not a then b ) all followed by c.
 
 Any PEG can be directly converted to a recursive descent parser.
