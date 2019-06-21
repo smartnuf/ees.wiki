@@ -1,6 +1,6 @@
 I thought it might be interesting to look at generating some simple interpreter for a tiny language with a parser generator. For an embedded system. [peg/leg](http://piumarta.com/software/peg/) looked like a reasonable choice as it generates a C language recursive decent parser using an extended [parsing expression grammar (PEG)](https://en.wikipedia.org/wiki/Parsing_expression_grammar) with a lex/yacc feel.
 
-I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to [the original paper](http://bford.info/pub/lang/peg.pdf) by Brian Ford as Wikipedia raised more questions.
+I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to the original paper, [Bryan Foord 2004](http://bford.info/pub/lang/peg.pdf), as Wikipedia's discussion only raised more questions for me.
 
 # PEG
 It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar). Any PEG can be directly converted to a recursive descent parser. 
@@ -9,7 +9,7 @@ PEG is stylistically similar to a combination of Regular Expressions (REs) and C
 
 ## PEG rules take the form
 `A <- e`,
-which defines non-terminal `A` to recognise the parsing expression `e`. PEG operators used to construct expressions are given by Brian Ford as
+which defines non-terminal `A` to recognise the parsing expression `e`. PEG operators used to construct expressions are given by [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf) as
 
 | __Operator__ | __Type__     | __Precedence__ | __Description__    |
 |--------------|--------------|----------------|--------------------|
@@ -39,13 +39,14 @@ Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG 
 
 ## Limitations
 
-From [Brian Ford](http://bford.info/pub/lang/peg.pdf)
+From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
 >Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
 direct left recursion as in this example, but also to indirect or mutual left recursion involving several nonterminals. Since both left and right recursion in a CFG merely represent repetition, however, and repetition is easier to express in a PEG using repetition operators, this limitation is not a serious problem in practice."
 
-From [Bryan Ford](http://bford.info/pub/lang/peg.pdf)
->Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates. Although the Java language can be described as a single unified PEG [Bryan Ford](http://bford.info/pub/lang/thesis.pdf), C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers. See [T J Parr and W Quong](https://www.antlr.org/papers/predicated-parsing.pdf).
+From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
+
+>Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates. Although the Java language can be described as a single unified PEG, [Bryan Ford 2002](http://bford.info/pub/lang/thesis.pdf), C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers, [Parr and Quong 1994](https://www.antlr.org/papers/predicated-parsing.pdf).
 
 ## Semantic Predicates
 
