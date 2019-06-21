@@ -1,6 +1,6 @@
 I thought it might be interesting to look at creating some simple interpreter for a tiny language for an embedded system with a parser generator. [peg/leg](http://piumarta.com/software/peg/) looked like a reasonable choice as it generates a C language recursive decent parser using an extended [parsing expression grammar (PEG)](https://en.wikipedia.org/wiki/Parsing_expression_grammar) with a lex/yacc feel.
 
-I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to the original paper, [Bryan Foord 2004](http://bford.info/pub/lang/peg.pdf), as Wikipedia's discussion only raised more questions for me.
+I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to the original paper, [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf), as Wikipedia's discussion only raised more questions for me.
 
 # PEG
 It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar). Any PEG can be directly converted to a recursive descent parser. 
@@ -27,7 +27,7 @@ which defines non-terminal `A` to recognise the parsing expression `e`. PEG oper
 | `e1 / e2`    | binary       | 1              | Prioritised Choice |
 
 Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG syntax. Two important differences, however, are
-1. REs are not always greedy, while PEGs are. The PEG operators `e*`, `e+` and `e?` match as much as can be matched, and never backtrack (which is to say they are greedy). So that, f.e., while as the string "aa" will match the RE `"a*a"`, it won't match the PEG `'a' * 'a'`, as the `'a'*` will match all the 'a's first, leaving none remaining to match the trailing 'a'.
+1. REs are not always greedy, while PEGs are. The PEG operators `e*`, `e+` and `e?` match as much as can be matched, and never backtrack (which is to say they are greedy). So that, f.e., where as the string "aa" will match the RE `"a*a"`, it won't match the PEG `'a' * 'a'`, as the `'a'*` will match all the 'a's first, leaving none remaining to match the trailing 'a'.
 1. The choice operator, '/', selects the first match in PEG, while it, '|', is ambiguous in CFGs. 
 
 ## The predicates merit some more explanation, 
