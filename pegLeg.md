@@ -41,12 +41,12 @@ Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG 
 
 From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
->Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
+>"Both left and right recursion are permissible in CFGs, but as with top-down parsing in general, left recursion is unavailable in PEGs because it represents a degenerate loop. For example, the CFG rules ‘A → a A | a’ and ‘A → A a | a’ represent a series of ‘a’s in a CFG, but the PEG rule ‘A ← A a / a’ is degenerate because it indicates that in order to recognize nonterminal A, a parser must first recognize nonterminal A... This restriction applies not only to
 direct left recursion as in this example, but also to indirect or mutual left recursion involving several nonterminals. Since both left and right recursion in a CFG merely represent repetition, however, and repetition is easier to express in a PEG using repetition operators, this limitation is not a serious problem in practice."
 
 From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
->Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates. Although the Java language can be described as a single unified PEG, [Bryan Ford 2002](http://bford.info/pub/lang/thesis.pdf), C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers, [Parr and Quong 1994](https://www.antlr.org/papers/predicated-parsing.pdf).
+>"Like a CFG, a PEG is a purely syntactic formalism, not by itself capable of expressing languages whose syntax depends on semantic predicates. Although the Java language can be described as a single unified PEG, [Bryan Ford 2002](http://bford.info/pub/lang/thesis.pdf), C and C++ parsers require an incrementally constructed symbol table to distinguish between ordinary identifiers and typedef-defined type identifiers, [Parr and Quong 1994](https://www.antlr.org/papers/predicated-parsing.pdf)."
 
 ## Semantic Predicates
 
