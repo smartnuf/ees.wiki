@@ -93,6 +93,9 @@ I did exactly that on `cygwin`, and ran the resulting parser using `stdin` and `
 I issued `stty -echo; ./username` and the immediate echo was turned off (I restored it with `stty echo`). Then I added `setvbuf( stdin, ( void * ) 0, _IONBF, 0 );` to main, to turn off C-stdlib line buffering, but this did not help. Using `stty raw -echo; ./username` did the trick though, and I found that while there is a partial match f.e. for `"username"`, matching `.` is suppressed. This is exactly what we need for an REPL.
 
 I'll inspect the generated parser to see how an application can query the parser as to whether more input is required.
+> It is not clear how this is accomplished on a cursory inspection (the generated code is not as readable as it could be), I'll return to it later. 
+
+Meantime the MAN page goes on...
 
 Examining examples/Makefile, we see examples are 
 1. test
