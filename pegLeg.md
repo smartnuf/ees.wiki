@@ -52,6 +52,8 @@ From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
 # peg/leg Examples
 
+## MAN PAGE
+
 We begin with the MAN page. It has
 ```
 start <- "username"    { printf( "%s\n", getlogin() ); }
@@ -95,7 +97,18 @@ I issued `stty -echo; ./username` and the immediate echo was turned off (I resto
 I'll inspect the generated parser to see how an application can query the parser as to whether more input is required.
 > It is not clear how this is accomplished on a cursory inspection (the generated code is not as readable as it could be), I'll return to it later. 
 
-Meantime the MAN page goes on...
+Meantime the MAN page goes on to describe the peg and leg grammars. The peg grammar differs from [Ford 2004] only minimally. It introduces `{ action }`, and `<` and `>` delimiters.
+
+> `{ action }`
+> Curly braces surround actions. The action is arbitrary C source code  to  be executed at the end of matching. Any braces within the action must be properly nested. Any input text that was matched before the action and delimited by angle brackets (see below) is made available within the action as the contents of the character array `yytext`. The length of (number of characters in) yytext is available in the variable yyleng.  (These variable names are historical; see lex(1).)
+
+> `<`
+>  An opening angle bracket always matches (consuming no input) and causes the parser to begin accumulating matched text. This text will be made available to actions in the variable `yytext`.
+
+> `>` 
+> A closing angle bracket always matches (consuming no input) and causes the parser to stop accumulating text for `yytext`.
+
+The leg grammar adds some features.
 
 Examining examples/Makefile, we see examples are 
 1. test
@@ -109,3 +122,16 @@ Examining examples/Makefile, we see examples are
 1. localpeg
 1. localleg
 1. erract
+
+## test
+
+## rule
+
+## accept
+
+## wc
+***
+
+Could also look at
+https://cs.nyu.edu/rgrimm/xtc/
+https://cs.nyu.edu/rgrimm/xtc/rats-intro.html
