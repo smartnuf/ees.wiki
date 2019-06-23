@@ -1,6 +1,6 @@
 I thought it might be interesting to look at creating some simple interpreter for a tiny language for an embedded system with a parser generator. [peg/leg](http://piumarta.com/software/peg/) looked like a reasonable choice as it generates a C language recursive decent parser using an extended [parsing expression grammar (PEG)](https://en.wikipedia.org/wiki/Parsing_expression_grammar) with a lex/yacc feel.
 
-I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. The man page is [here](http://piumarta.com/software/peg/peg.1.html). I found the documentation rather scant -- but there are some good examples in the examples/ sub-directory. We'll examining these later, meantime we'll scan [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give us some background info, then divert to the original paper, [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf), as Wikipedia's discussion only raised more questions for me.
+I downloaded the source from http://piumarta.com/software/peg/, and poked around the source tree. The man page is [here](http://piumarta.com/software/peg/peg.1.html). I found the [MAN](http://piumarta.com/software/peg/peg.1.html) page useful -- and there are some good examples in the examples/ sub-directory. We'll examining these later, meantime I scanned [Wikipedia/PEG](https://en.wikipedia.org/wiki/Parsing_expression_grammar) to give me some background info, then divert to the original paper, [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf), as Wikipedia's discussion only raised more questions for me.
 
 # PEG
 It is not a "generating" grammar (in which rules define ways to generate strings in the grammar), but rather a "recognising" one (in which rules are used to decide whether a given string is or is not in the grammar). Any PEG can be directly converted to a recursive descent parser. 
@@ -32,8 +32,8 @@ Excepting the predicates, `&e` and `!e`, these are familiar as either RE or CFG 
 
 ## The predicates merit some more explanation, 
 
-* `A <- ! e1 e2` : means e2 so long as it does not start with e1. # Note the text of `! e1` is part of e2.
-* `A <- & e1 e2` : means e2 so long as it starts with e1.         # Note the text of `& e1` is part of e2.
+* `A <- ! e1 e2` : means e2 so long as e1 does not match too.     # Note the text of `! e1` is part of e2.
+* `A <- & e1 e2` : means e2 so long as e1 matches too.            # Note the text of `& e1` is part of e2.
 * `A <- e1 ! e2` : means e1 so long as it is not followed by e2.  # Note the text of `! e2` is not consumed.
 * `A <- e1 ! e2` : means e1 so long as it is followed by e2.      # Note the text of `& e2` is not consumed.
 
@@ -121,9 +121,11 @@ The leg grammar adds further features from lex/yacc:
 * Uses '=' instead of `<-`.
 * Uses '|' instead of `/`.
 * Hyphen, `-`, is valid in an Identifier, as is a single `-`.
+* `;` optionally terminates a rule.
 * Introduces `@{ action }` that is performed during the matching process at the point at which it is encountered.
-* Introduces `exp ~ { action }` which is performed like any action, when the match completes, but in this case is called iff the exp failed. (Used for error handling, unfortunately yytext is not available).
-* 
+* Introduces `exp ~ { action }` which is performed like any action, when the match completes, but in this case is called iff the exp failed. (Used for error handling; yytext is not available).
+* `$$ = value`, a sub-rule can return a semantic value from an action by assigning it to the pseudo-variable '$$'. All semantic values must have the same type (which defaults to 'int'). This type can be changed by defining `YYSTYPE` in a declaration section.
+* `identifier:name`: The semantic value returned (by assigning to '$$') from the sub-rule name is associated with the  identifier and can be referred to in subsequent actions.
 
 Examining examples/Makefile, we see examples are 
 1. test
