@@ -52,6 +52,44 @@ From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
 # peg/leg Examples
 
+We begin with the MAN page. It has
+```
+start <- "username"    { printf( "%s\n", getlogin() ); }
+       / < . >         { putchar( yytext[ 0 ] );       }
+```
+about which it says 
+> "The  first  line  instructs  the  parser to print the user's login name whenever it sees "username" in the input.  If  that  match  fails,  the second  line  tells  the parser to echo the next character on the input the standard output.  Our parser is now performing useful work: it will copy  the  input to the output, replacing all occurrences of "username"        with the user's account name."
+
+That is all very well, but what exactly is intended here? Won't `.` match any single character is it encountered, and consume it, preventing the parser from ever seeing `"username"`?
+* The answer to that is, *no*, I was thinking of feeding the parser with one character at a time; but this parser needs to have available all the text necessary to reject the current set of possible matches.
+* This could be an issue for a RFPL. The parsing functions would need to have three possible results, (more, accept, and reject), to enable the RFPL to determine whether it should wait for more input.
+
+The MAN page goes on to say,
+> " Note the angle brackets ('`<`' and '`>`') that were added to the second alternative. These have no effect on the meaning of the rule, but serve to delimit the text made available to the following action in the variable `yytext`."
+
+Then
+> "If the above grammar is placed in the file username.peg, running the command 
+```
+peg -o username.c username.peg
+```
+> will save the corresponding parser in the file username.c. To create a complete program this parser could be included by a C program as follows.
+
+```
+#include <stdio.h>      /* printf ( ), putchar ( ) */
+#include <unistd.h>     /* getlogin ( ) */
+
+#include "username.c"   /* yyparse ( ) */
+
+int main()
+{
+  while ( yyparse ( ) ) /* repeat until EOF */
+    ;
+  return 0;
+}
+```
+
+I did exactly that on `cygwin`, and ran the resulting parser using `stdin` and `stdout` for I/O. I found that the parser echoed characters immediately as typed in, but otherwise appeared to process them only on receipt of `'\n'` (<cr>). The echo looks like it is mode of the terminal, rather than a behaviour of the parser per se, and so does the process only on `'\n'` (blocking until eol) -- but is it so?
+
 Examining examples/Makefile, we see examples are 
 1. test
 1. rule
