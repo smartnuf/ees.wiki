@@ -62,7 +62,7 @@ about which it says
 
 That is all very well, but what exactly is intended here? Won't `.` match any single character is it encountered, and consume it, preventing the parser from ever seeing `"username"`?
 * The answer to that is, *no*, I was thinking of feeding the parser with one character at a time; but this parser needs to have available all the text necessary to reject the current set of possible matches.
-* This could be an issue for a RFPL. The parsing functions would need to have three possible results, (more, accept, and reject), to enable the RFPL to determine whether it should wait for more input.
+* This could be an issue for a REPL. The parsing functions would need to have three possible results, (more, accept, and reject), to enable the REPL to determine whether it should wait for more input.
 
 The MAN page goes on to say,
 > " Note the angle brackets ('`<`' and '`>`') that were added to the second alternative. These have no effect on the meaning of the rule, but serve to delimit the text made available to the following action in the variable `yytext`."
@@ -88,7 +88,11 @@ int main()
 }
 ```
 
-I did exactly that on `cygwin`, and ran the resulting parser using `stdin` and `stdout` for I/O. I found that the parser echoed characters immediately as typed in, but otherwise appeared to process them only on receipt of `'\n'` (<cr>). The echo looks like it is mode of the terminal, rather than a behaviour of the parser per se, and so does the process only on `'\n'` (blocking until eol) -- but is it so?
+I did exactly that on `cygwin`, and ran the resulting parser using `stdin` and `stdout` for I/O. I found that the parser echoed characters immediately as typed in, but otherwise appeared to process them only on receipt of `'\n'` (eol). The echo looks like it is mode of the terminal, rather than a behaviour of the parser per se, and the block until `'\n'` will be line buffering.
+
+I issued `stty -echo; ./username` and the immediate echo was turned off (I restored it with `stty echo`). Then I added `setvbuf( stdin, ( void * ) 0, _IONBF, 0 );` to main, to turn off C-stdlib line buffering, but this did not help. Using `stty raw -echo; ./username` did the trick though, and I found that while there is a partial match f.e. for `"username"`, matching `.` is suppressed. This is exactly what we need for an REPL.
+
+I'll inspect the generated parser to see how an application can query the parser as to whether more input is required.
 
 Examining examples/Makefile, we see examples are 
 1. test
