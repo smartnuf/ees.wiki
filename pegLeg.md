@@ -111,9 +111,19 @@ Meantime the MAN page goes on to describe the peg and leg grammars. The peg gram
 > `& { expression }`
 > In this predicate the simple C expression (not statement) is evaluated immediately when the parser reaches the predicate.  If the expression yields non-zero (true) the 'match' succeeds and the parser continues with the next element in the  pattern. If the expression yields zero (false) the 'match' fails and the parser backs up to look for an alternative parse of the input.
 
-* ie we have semantic predicates.
+>Note that [these] predicates are evaluated immediately during the search for a successful match, since they contribute to the success or failure of the  search. Actions, however, are evaluated only after a successful match has been found.
 
-The leg grammar adds further features.
+`#` introduces a comment that continues to the end of the line.
+
+The leg grammar adds further features from lex/yacc:
+
+* `%{ text... %}` introduces a declaration section that can be placed anywhere a Definition is expected. The text is copied verbatim to the generated C parser code before the code that implements the parser itself.
+* Uses '=' instead of `<-`.
+* Uses '|' instead of `/`.
+* Hyphen, `-`, is valid in an Identifier, as is a single `-`.
+* Introduces `@{ action }` that is performed during the matching process at the point at which it is encountered.
+* Introduces `exp ~ { action }` which is performed like any action, when the match completes, but in this case is called iff the exp failed. (Used for error handling, unfortunately yytext is not available).
+* 
 
 Examining examples/Makefile, we see examples are 
 1. test
