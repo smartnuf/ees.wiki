@@ -108,7 +108,12 @@ Meantime the MAN page goes on to describe the peg and leg grammars. The peg gram
 > `>` 
 > A closing angle bracket always matches (consuming no input) and causes the parser to stop accumulating text for `yytext`.
 
-The leg grammar adds some features.
+> `& { expression }`
+> In this predicate the simple C expression (not statement) is evaluated immediately when the parser reaches the predicate.  If the expression yields non-zero (true) the 'match' succeeds and the parser continues with the next element in the  pattern. If the expression yields zero (false) the 'match' fails and the parser backs up to look for an alternative parse of the input.
+
+* ie we have semantic predicates.
+
+The leg grammar adds further features.
 
 Examining examples/Makefile, we see examples are 
 1. test
@@ -133,5 +138,5 @@ Examining examples/Makefile, we see examples are
 ***
 
 Could also look at
-https://cs.nyu.edu/rgrimm/xtc/
-https://cs.nyu.edu/rgrimm/xtc/rats-intro.html
+* https://cs.nyu.edu/rgrimm/xtc/
+* https://cs.nyu.edu/rgrimm/xtc/rats-intro.html
