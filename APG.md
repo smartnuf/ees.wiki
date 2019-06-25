@@ -26,3 +26,7 @@ static unsigned long int ulData[1604] = {
 ```
 
 This wasn't the human readable source I was looking for...
+
+Other options to inspect, 
+* [Yapps](http://theory.stanford.edu/~amitp/yapps/), which says it is LL(1), so I'll move on to the
+* [human readable parser](https://github.com/christophevg/human-parser-generator). See [HPG]
