@@ -11,7 +11,7 @@ However, issuing `apg --help` yields (among other options)
 /C++:name         - C++ language parser project name (outputs files name.h & name.cpp)
 ```
 
-There is an SABNF (I presume) file at apg-6.3/demo/Setup.bnf So, from the sibling `tmp` directory I issued `apg /in:../apg-6.3/demo/Setup.bnf`, and got (amongst other stuff) `<no parser output requested>`. So I issued `apg /in:../apg-6.3/demo/Setup.bnf`, and was rewarded with
+There is an SABNF (I presume) file at `apg-6.3/demo/Setup.bnf` So, from the sibling `tmp` directory I issued `apg /in:../apg-6.3/demo/Setup.bnf`, and got (amongst other stuff) `<no parser output requested>`. So I issued `apg /in:../apg-6.3/demo/Setup.bnf`, and was rewarded with
 
 ```
 *** C parser generated
