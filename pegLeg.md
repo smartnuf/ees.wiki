@@ -127,6 +127,8 @@ The leg grammar adds further features from lex/yacc:
 * `$$ = value`, a sub-rule can return a semantic value from an action by assigning it to the pseudo-variable '$$'. All semantic values must have the same type (which defaults to 'int'). This type can be changed by defining `YYSTYPE` in a declaration section.
 * `identifier:name`: The semantic value returned (by assigning to '$$') from the sub-rule name is associated with the  identifier and can be referred to in subsequent actions.
 
+## Examples
+
 Examining examples/Makefile, we see examples are 
 1. test
 1. rule
@@ -140,13 +142,25 @@ Examining examples/Makefile, we see examples are
 1. localleg
 1. erract
 
-## test
+### test
 
-## rule
+The examples are built by issuing `make test`. Examining the generated code for the first example, we see
+```
+YY_RULE(int) yy_start(yycontext *yy)
+{  int yypos0= yy->__pos, yythunkpos0= yy->__thunkpos;
+  yyprintf((stderr, "%s\n", "start"));  if (!yy_body(yy)) goto l13;  if (!yymatchChar(yy, '.')) goto l13;  yyDo(yy, yy_1_start, yy->__begin, yy->__end);
+  yyprintf((stderr, "  ok   %s @ %s\n", "start", yy->__buf+yy->__pos));
+  return 1;
+  l13:;	  yy->__pos= yypos0; yy->__thunkpos= yythunkpos0;
+  yyprintf((stderr, "  fail %s @ %s\n", "start", yy->__buf+yy->__pos));
+  return 0;
+}
+```
+etc.
 
-## accept
+It looks challenging to read. There has to a generator with a cleaner RD output...
 
-## wc
+I'll take a look at [apg](https://github.com/ldthomas/apg-6.3) [by Lowell D Thomas](http://coasttocoastresearch.com/). With a tutorial here. 
 ***
 
 Could also look at
