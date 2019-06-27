@@ -161,6 +161,8 @@ etc.
 It looks challenging to read. There has to a generator with a cleaner RD output...
 
 I'll take a look at [apg](https://github.com/ldthomas/apg-6.3) [by Lowell D Thomas](http://coasttocoastresearch.com/) at [APG](APG).
+
+* Update, I did that, and found my way to [Roman Roman R. Redziejowski 2007] (http://www.romanredz.se/papers/FI2007.pdf), sited by [B FORD](http://bford.info/packrat/). It looks like it might be what I'm looking for.
 ***
 
 Could also look at
