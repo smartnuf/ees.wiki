@@ -27,6 +27,8 @@ static unsigned long int ulData[1604] = {
 
 This wasn't the human readable source I was looking for...
 
+Also seems to be buggy [See](https://cs.stackexchange.com/questions/32749/recursive-descent-parser-with-backtracking-for-the-grammar-s-rightarrow-asa)
+
 Other options to inspect, 
 * [Yapps](http://theory.stanford.edu/~amitp/yapps/), which says it is LL(1), so I'll move on to the
 * [human readable parser](https://github.com/christophevg/human-parser-generator). See [HPG]
