@@ -160,7 +160,7 @@ YY_RULE(int) yy_start(yycontext *yy)
 ```
 etc.
 
-It looks challenging to read. There has to a generator with a cleaner RD output...
+It looks challenging to read. There has to be a generator with a cleaner RD output...
 
 I'll take a look at [apg](https://github.com/ldthomas/apg-6.3) [by Lowell D Thomas](http://coasttocoastresearch.com/) at [APG](APG).
 
