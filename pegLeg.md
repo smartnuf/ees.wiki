@@ -50,11 +50,13 @@ From [Bryan Ford 2004](http://bford.info/pub/lang/peg.pdf)
 
 ## Semantic Predicates
 
+Some discussion wanted here...
+
 # peg/leg Examples
 
-## MAN PAGE
+## leg MAN PAGE
 
-We begin with the MAN page. It has
+The MAN PAGE has
 ```
 start <- "username"    { printf( "%s\n", getlogin() ); }
        / < . >         { putchar( yytext[ 0 ] );       }
